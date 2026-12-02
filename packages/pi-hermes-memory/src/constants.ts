@@ -162,6 +162,24 @@ TOOLS:
 - memory_replace requires target, old_text, and content.
 - memory_remove requires target and old_text.
 - Use the action-specific tool that matches the requested mutation.`;
+
+// ─── Compact tool description ───
+// The full WHEN TO SAVE / PRIORITY policy already lives in the <memory-policy>
+// system prompt block; repeating it three more times (once per action tool)
+// costs ~1.3k tokens without adding decision-time signal. This variant keeps
+// only what matters at the moment of tool selection: what not to store and
+// the target semantics.
+export const MEMORY_TOOL_DESCRIPTION_COMPACT = `Save durable information to persistent memory across sessions. See the <memory-policy> block in the system prompt for when to save and where each entry belongs.
+
+Do NOT save task progress, session outcomes, completed-work logs, or temporary TODO state.
+
+MEMORY TARGETS: 'user' (identity/preferences), 'memory' (global notes), 'project' (project conventions), 'failure' (failures/corrections/insights, with category).
+
+TOOLS:
+- memory_add requires content; target is optional — when omitted, the entry goes to the active project's memory, or global memory when no project is active.
+- memory_replace requires target, old_text, and content.
+- memory_remove requires target, old_text.
+- Use the action-specific tool that matches the requested mutation.`;
 // ─── Shared memory target routing guidance ───
 // Review, flush, and correction prompts all inspect the same set of stores.
 // Keep the routing rule in one place so direct and subprocess transports do

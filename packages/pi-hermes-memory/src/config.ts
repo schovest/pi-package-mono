@@ -49,6 +49,7 @@ function isThinkingLevel(value: unknown): value is ThinkingLevel {
 const DEFAULT_CONFIG: MemoryConfig = {
   memoryMode: "policy-only",
   memoryPolicyStyle: "full",
+  memoryToolDescriptionStyle: "full",
   memoryCharLimit: DEFAULT_MEMORY_CHAR_LIMIT,
   userCharLimit: DEFAULT_USER_CHAR_LIMIT,
   projectCharLimit: DEFAULT_PROJECT_CHAR_LIMIT,
@@ -102,6 +103,8 @@ export function loadConfig(configPath = DEFAULT_CONFIG_PATH): MemoryConfig {
         config.memoryPolicyStyle = parsed.memoryPolicyStyle;
       if (typeof parsed.memoryPolicyCustomText === "string")
         config.memoryPolicyCustomText = parsed.memoryPolicyCustomText;
+      if (parsed.memoryToolDescriptionStyle === "full" || parsed.memoryToolDescriptionStyle === "compact")
+        config.memoryToolDescriptionStyle = parsed.memoryToolDescriptionStyle;
       if (typeof parsed.memoryCharLimit === "number") config.memoryCharLimit = parsed.memoryCharLimit;
       if (typeof parsed.userCharLimit === "number") config.userCharLimit = parsed.userCharLimit;
       if (typeof parsed.nudgeInterval === "number") config.nudgeInterval = parsed.nudgeInterval;

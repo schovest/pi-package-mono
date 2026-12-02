@@ -7,7 +7,7 @@
 import { StringEnum } from "@earendil-works/pi-ai";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { type TSchema, Type } from "typebox";
-import { MEMORY_TOOL_DESCRIPTION } from "../constants.js";
+import { MEMORY_TOOL_DESCRIPTION, MEMORY_TOOL_DESCRIPTION_COMPACT } from "../constants.js";
 import {
   type ProjectNameRef,
   type ProjectStoreRef,
@@ -26,6 +26,7 @@ import {
   replaceSyncedMemories,
   syncMemoryEntry,
 } from "../store/sqlite-memory-store.js";
+import type { MemoryConfig } from "../types.js";
 import type { MemoryCategory, MemoryResult } from "../types.js";
 import { createSharedToolResultRenderer } from "./shared-output-view.js";
 import { memoryResultView } from "./tool-result-views.js";
@@ -272,6 +273,7 @@ export function registerMemoryTool(
   projectStore: ProjectStoreRef,
   dbManager: DatabaseManager | null = null,
   projectName: ProjectNameRef = null,
+  config: Pick<MemoryConfig, "memoryToolDescriptionStyle"> = {},
 ): (candidate: MemoryStore | null) => void {
   const reconciledStores = new WeakSet<MemoryStore>();
   const attachMutationObserver = (candidate: MemoryStore | null, isProjectStore = false): void => {
@@ -409,7 +411,9 @@ export function registerMemoryTool(
     };
   };
 
-  const commonDescription = `${MEMORY_TOOL_DESCRIPTION}
+  const commonDescription = `${
+    config.memoryToolDescriptionStyle === "compact" ? MEMORY_TOOL_DESCRIPTION_COMPACT : MEMORY_TOOL_DESCRIPTION
+  }
 
 This action-specific tool accepts only the parameters listed in its schema.`;
 

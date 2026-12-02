@@ -24,6 +24,12 @@ export interface MemoryConfig {
   memoryPolicyStyle?: "full" | "compact" | "custom" | "none";
   /** Custom policy prompt text used when memoryPolicyStyle is custom */
   memoryPolicyCustomText?: string;
+  /**
+   * Tool description verbosity for memory_add/replace/remove.
+   * "compact" drops the WHEN TO SAVE / PRIORITY text that already appears in
+   * the <memory-policy> system prompt block. Default: full
+   */
+  memoryToolDescriptionStyle?: "full" | "compact";
   /** Max chars for MEMORY.md (agent notes). Default: 5000 */
   memoryCharLimit: number;
   /** Max chars for USER.md (user profile). Default: 5000 */
