@@ -156,6 +156,10 @@ export function loadConfig(configPath = DEFAULT_CONFIG_PATH): MemoryConfig {
         const normalizedMemoryDir = normalizeConfiguredMemoryDir(parsed.memoryDir);
         if (normalizedMemoryDir) config.memoryDir = normalizedMemoryDir;
       }
+      if (typeof parsed.skillsDir === "string") {
+        const normalizedSkillsDir = normalizeConfiguredMemoryDir(parsed.skillsDir);
+        if (normalizedSkillsDir) config.skillsDir = normalizedSkillsDir;
+      }
       if (typeof parsed.projectsMemoryDir === "string") {
         const normalizedProjectsMemoryDir = normalizeProjectsMemoryDir(parsed.projectsMemoryDir);
         if (normalizedProjectsMemoryDir) config.projectsMemoryDir = normalizedProjectsMemoryDir;

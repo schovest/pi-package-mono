@@ -50,6 +50,14 @@ export interface MemoryConfig {
   flushRecentMessages?: number;
   /** Override extension storage directory. Default: ~/.pi/agent/pi-hermes-memory */
   memoryDir?: string;
+  /**
+   * Override the global skills directory where skill_manage writes generated
+   * skills. Default: <memoryDir>/skills (the extension's own storage).
+   * Point this at a Pi-native skills root (e.g. ~/.pi/agent/skills/user)
+   * so generated skills survive extension uninstall — Pi recursively
+   * discovers SKILL.md files under its own skills roots.
+   */
+  skillsDir?: string;
   /** Directory for project-scoped memory (relative to ~/.pi/agent). Default: "projects-memory" */
   projectsMemoryDir?: string;
   /** Session search configuration. Default: { variant: "legacy" } */
