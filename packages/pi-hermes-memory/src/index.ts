@@ -118,7 +118,7 @@ export default function (pi: ExtensionAPI) {
   let project = detectProject(config.projectsMemoryDir);
   let projectName = project.name ?? "";
   const skillStore = new SkillStore({
-    globalSkillsDir: path.join(globalDir, "skills"),
+    globalSkillsDir: config.skillsDir ?? path.join(globalDir, "skills"),
     piGlobalSkillsDir: path.join(agentRoot, "skills"),
     projectSkillsDir: project.memoryDir ? path.join(project.memoryDir, "skills") : null,
     projectName: project.name,
