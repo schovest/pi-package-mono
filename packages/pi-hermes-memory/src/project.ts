@@ -145,8 +145,12 @@ function resolveProjectName(resolved: string, resolvedHome: string, cwdName: str
 
 export function detectProjectSkills(projectsMemoryDir = "projects-memory", cwd?: string): ProjectSkillInfo {
   const project = detectProject(projectsMemoryDir, cwd);
+  // Store project skills in Pi's native project skills dir (cwd/.pi/skills) so
+  // they live in the repo (shareable via git) and survive extension uninstall.
+  // Pi natively discovers cwd/.pi/skills (cwd-only).
+  const dir = cwd ?? process.cwd();
   return {
     ...project,
-    skillsDir: project.memoryDir ? path.join(project.memoryDir, "skills") : null,
+    skillsDir: project.memoryDir ? path.join(dir, ".pi", "skills") : null,
   };
 }

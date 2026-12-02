@@ -56,7 +56,7 @@ describe("project detection", () => {
     const result = detectProjectSkills("projects-memory", cwd);
 
     assert.strictEqual(result.name, "demo-repo");
-    assert.strictEqual(result.skillsDir, path.join(AGENT_ROOT, "projects-memory", "demo-repo", "skills"));
+    assert.strictEqual(result.skillsDir, path.join("/tmp/demo-repo", ".pi", "skills"));
   });
 });
 

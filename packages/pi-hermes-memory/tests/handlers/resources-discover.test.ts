@@ -27,7 +27,7 @@ describe("resources_discover skill path resolution", () => {
     assert.ok(typeof handlers.resources_discover === "function");
 
     const result = await handlers.resources_discover({ cwd: "/tmp/demo-repo" }, {});
-    const expectedPath = path.join(AGENT_ROOT, "projects-memory", "demo-repo", "skills");
+    const expectedPath = path.join("/tmp/demo-repo", ".pi", "skills");
 
     assert.deepStrictEqual(result, { skillPaths: ["/tmp/global-skills", expectedPath] });
   });
@@ -43,7 +43,7 @@ describe("resources_discover skill path resolution", () => {
 
     const cwd = "/tmp/demo-repo";
     const resource = resolveProjectSkillDiscovery(store, "projects-memory", cwd);
-    const expectedPath = path.join(AGENT_ROOT, "projects-memory", "demo-repo", "skills");
+    const expectedPath = path.join("/tmp/demo-repo", ".pi", "skills");
 
     assert.deepStrictEqual(resource, { skillPaths: ["/tmp/global-skills", expectedPath] });
     assert.strictEqual(store.getProjectName(), "demo-repo");
